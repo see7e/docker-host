@@ -79,7 +79,7 @@
             "uid": "bfu9ng8flfvuoa"
           },
           "editorMode": "code",
-          "expr": "sum(clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\"sensor.tasmota_energy_total|sensor.escritorio_gab_extensao_mesa_gab_energy_total\"}[$period]), 0))",
+          "expr": "sum(clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\".*_energy_total.*\"}[$period]), 0))",
           "instant": true,
           "legendFormat": "Total",
           "range": false,
@@ -146,7 +146,7 @@
             "uid": "bfu9ng8flfvuoa"
           },
           "editorMode": "code",
-          "expr": "(sum(clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\"sensor.tasmota_energy_total|sensor.escritorio_gab_extensao_mesa_gab_energy_total\"}[$period]), 0))) * $energy_cost",
+          "expr": "(sum(clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\".*_energy_total.*\"}[$period]), 0))) * $energy_cost",
           "instant": true,
           "legendFormat": "Cost",
           "range": false,
@@ -354,7 +354,7 @@
             "uid": "bfu9ng8flfvuoa"
           },
           "editorMode": "code",
-          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\"sensor.tasmota_energy_total|sensor.escritorio_gab_extensao_mesa_gab_energy_total\"}[$period]), 0)",
+          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\".*_energy_total.*\"}[$period]), 0)",
           "instant": true,
           "legendFormat": "{{friendly_name}}",
           "range": false,
@@ -655,23 +655,11 @@
             "uid": "bfu9ng8flfvuoa"
           },
           "editorMode": "code",
-          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=\"sensor.tasmota_energy_total\"}[$period]), 0)",
+          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\".*_energy_total.*\"}[$period]), 0)",
           "instant": false,
-          "legendFormat": "Extensão Hack",
+          "legendFormat": "{{friendly_name}}",
           "range": true,
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "bfu9ng8flfvuoa"
-          },
-          "editorMode": "code",
-          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=\"sensor.escritorio_gab_extensao_mesa_gab_energy_total\"}[$period]), 0)",
-          "instant": false,
-          "legendFormat": "Extensão mesa Gab",
-          "range": true,
-          "refId": "B"
         }
       ],
       "title": "Energy Consumption — Rolling Selected Period",
@@ -1145,7 +1133,7 @@
             "uid": "bfu9ng8flfvuoa"
           },
           "editorMode": "code",
-          "expr": "homeassistant_sensor_energy_kwh{entity=~\"sensor.tasmota_energy_total|sensor.escritorio_gab_extensao_mesa_gab_energy_total\"}",
+          "expr": "homeassistant_sensor_energy_kwh{entity=~\".*_energy_total.*\"}",
           "instant": true,
           "legendFormat": "{{friendly_name}}",
           "range": false,
@@ -1246,23 +1234,11 @@
             "uid": "bfu9ng8flfvuoa"
           },
           "editorMode": "code",
-          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=\"sensor.tasmota_energy_total\"}[$period]), 0) * $energy_cost",
+          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=~\".*_energy_total.*\"}[$period]), 0) * $energy_cost",
           "instant": false,
-          "legendFormat": "Extensão Hack",
+          "legendFormat": "{{friendly_name}}",
           "range": true,
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "bfu9ng8flfvuoa"
-          },
-          "editorMode": "code",
-          "expr": "clamp_min(delta(homeassistant_sensor_energy_kwh{entity=\"sensor.escritorio_gab_extensao_mesa_gab_energy_total\"}[$period]), 0) * $energy_cost",
-          "instant": false,
-          "legendFormat": "Extensão mesa Gab",
-          "range": true,
-          "refId": "B"
         }
       ],
       "title": "Estimated Cost Over Time",
@@ -1337,5 +1313,5 @@
   "timezone": "",
   "title": "Home Energy — Tasmota",
   "uid": "energy-tasmota",
-  "version": 3
+  "version": 4
 }
